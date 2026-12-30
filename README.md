@@ -42,6 +42,27 @@ The set is built on three rules.
 - **You test before you trust.** A practice round with public words, a restore from each paper copy, and a small payment there and back. All before any real amount.
 - **Someone else must be able to recover it.** The letters are written for a reader who is not you, and who may never have held a hardware wallet.
 
+## Random is rarely as random as it looks
+
+A computer cannot roll dice. It takes a small starting value, from a sensor or a clock, and stretches it into numbers that look random. If that starting value is small or predictable, someone else can rebuild every number that follows. You cannot see the difference: a weak seed looks exactly as random as a strong one.
+
+This has gone wrong more than once.
+
+| When | Where | What went wrong |
+|---|---|---|
+| 2021 to 2026 | Coldcard hardware wallets | A firmware bug weakened seed generation. Seeds made on a Mk4, Mk5 or Q had about 72 bits of randomness where 128 were expected, and the older Mk2 and Mk3 were worse. Attackers recalculated the keys and took the coins. [Coinkite advisory](https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/) |
+| 2022 to 2023 | Trust Wallet browser extension | New wallets were made from only 32 bits of randomness. Used for theft in December 2022 and March 2023. [CVE-2023-31290](https://nvd.nist.gov/vuln/detail/CVE-2023-31290) |
+| 2023 | Libbitcoin Explorer, `bx seed` | The seed came from the clock, through a generator limited to 32 bits: about four billion possible seeds, few enough to try them all. Used for theft in June and July 2023. [CVE-2023-39910](https://nvd.nist.gov/vuln/detail/CVE-2023-39910), [Milk Sad](https://milksad.info/disclosure.html) |
+| 2011 to 2015 | Browser wallets built on BitcoinJS | Keys came from the weak random function of the browsers of that time. Found in 2023 and named Randstorm. [Write-up](https://www.kaspersky.com/blog/vulnerability-in-hot-cryptowallets-from-2011-2015/49943/) |
+
+**Where dice would have saved your sats.** In each case the weak step was the one where a machine picked the secret. With this set you do that step yourself, on the table.
+
+- Coldcard: the advisory makes one exception, for seeds to which the owner had added at least 50 private dice rolls.
+- Trust Wallet and `bx seed`: the flaw sat in the code that creates a new seed. Words you rolled yourself never pass through that code.
+- Randstorm: dice would not have helped here. Those web wallets made the key for you and gave you no way to bring your own. The lesson is the same: nobody could see it for years.
+
+**What dice do not fix.** Dice settle one thing: where the secret comes from. They do not protect you from a fake device, a wallet that leaks your words afterwards, a phishing site or a lost letter. You also still rely on the device to calculate the last word and derive the right keys, which is what the practice round and the fingerprint check are for. And dice are not perfect either, but a slightly unfair die costs you a little randomness, where a broken generator costs you nearly all of it.
+
 ## What is in the set
 
 <p align="center">
@@ -114,7 +135,11 @@ The steps follow a Blockstream Jade with a camera, firmware 1.0.42. A BitBox02 a
 
 ## How it was made
 
-The text and the layout were written with Claude, an AI model made by Anthropic, over many working sessions, directed by the author. A Python script builds every sheet of all four PDFs from one text file per language. The script is not in this repository. The PDFs are the product.
+The text and the layout were written with Claude, an AI model made by Anthropic, over many working sessions, directed by the author.
+
+The work was spread over several AI models on purpose. The texts, the logic and the flow were checked by Fable 5.2 and Opus 5.6 (both Claude models), Astra 6.3 and Neon.
+
+A Python script builds every sheet of all four PDFs from one text file per language. The script is not in this repository. The PDFs are the product.
 
 The typefaces are Space Grotesk, IBM Plex Sans and IBM Plex Mono, all under the SIL Open Font License and embedded in the PDFs. The PDFs contain no scripts, no links and no metadata except a title.
 
